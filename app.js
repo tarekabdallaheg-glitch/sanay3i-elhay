@@ -160,7 +160,7 @@ $("rcSubmit").onclick = async () => {
   } catch (e) {
     result($("rcResult"), false, /duplicate|unique/i.test(e.message)
       ? "الرقم ده مسجل كعميل قبل كده. ادخل من «عندي حساب عميل» تحت."
-      : "حصلت مشكلة في التسجيل، جرّب تاني أو افتح تذكرة من بوت الدعم 💬");
+      : "حصلت مشكلة في التسجيل، جرّب تاني أو افتح تذكرة من فريق الدعم 💬");
   } finally { $("rcSubmit").disabled = false; }
 };
 $("lcSubmit").onclick = async () => {
@@ -186,9 +186,9 @@ async function loadPros() {
           <div class="meta">${esc(p.service)} • ${esc(p.area)}<br>
           ${p.rating ? "⭐ " + p.rating + " • " : ""}معاينة ${p.inspection_price} جنيه • ${p.jobs_done} شغلانة مكتملة</div></div>
         <button class="small" onclick="orderService('${esc(p.service)}')">اطلب الآن</button></div>`).join("")
-      : `<p class="note">لسه بنعتمد أول فنيين في زهراء المعادي. اطلب خدمتك دلوقتي وبوت العميل هيتابع معاك أول ما يتوفر فني موثق لخدمتك.</p>`;
+      : `<p class="note">لسه بنعتمد أول فنيين في زهراء المعادي. اطلب خدمتك دلوقتي ودعم العميل هيتابع معاك أول ما يتوفر فني موثق لخدمتك.</p>`;
   } catch {
-    $("pros").innerHTML = `<p class="note">قائمة الفنيين بتتجهز دلوقتي. اطلب خدمتك وبوت العميل هيتابع معاك.</p>`;
+    $("pros").innerHTML = `<p class="note">قائمة الفنيين بتتجهز دلوقتي. اطلب خدمتك ودعم العميل هيتابع معاك.</p>`;
   }
 }
 window.orderService = s => { $("oService").value = s; showTab("customer"); };
@@ -239,7 +239,7 @@ function renderCustomer(st) {
         <button class="small" style="margin-top:10px" onclick="submitPayment('${j.id}','final')">حوّلت الباقي</button>
       </div>` : ""}
     </div></div>`).join("")
-    : `<p class="note">مفيش طلبات لسه. اطلب خدمتك من فوق وبوت العميل هيتابع معاك.</p>`;
+    : `<p class="note">مفيش طلبات لسه. اطلب خدمتك من فوق ودعم العميل هيتابع معاك.</p>`;
   $("custMsgs").innerHTML = (st.messages || []).map(m =>
     `<div class="msg bot">${esc(m.body)}<br><small>${new Date(m.created_at).toLocaleString("ar-EG")}</small></div>`).join("")
     || `<p class="note">مفيش رسائل لسه.</p>`;
@@ -281,13 +281,13 @@ $("oSubmit").onclick = async () => {
       });
     }
     result($("oResult"), true,
-      `✅ طلبك اتسجل وبوت العميل هيتابع معاك.<br>
+      `✅ طلبك اتسجل ودعم العميل هيتابع معاك.<br>
        حالة الدفع: ${ref ? "بانتظار التأكيد ⏳ — بنراجع الصورة والمبلغ ورقم العملية" : `لسه مستنيين عربون ${CFG.depositEgp} جنيه على ${CFG.walletNumber}`}<br>
        طلبك ظاهر تحت في «طلباتي ودفعاتي».`);
     orderProof = null; $("oDepositRef").value = ""; $("oProofPreview").classList.add("hidden");
     await loadCustomer();
   } catch {
-    result($("oResult"), false, "حصلت مشكلة في تسجيل الطلب، جرّب تاني أو افتح تذكرة من بوت الدعم 💬");
+    result($("oResult"), false, "حصلت مشكلة في تسجيل الطلب، جرّب تاني أو افتح تذكرة من فريق الدعم 💬");
   } finally { $("oSubmit").disabled = false; }
 };
 
@@ -310,7 +310,7 @@ $("cSubmit").onclick = async () => {
   } catch (e) {
     result($("cResult"), false, /duplicate|unique/i.test(e.message)
       ? "الرقم ده مسجل كفني قبل كده. ادخل من «عندي حساب فني» تحت."
-      : "حصلت مشكلة في التسجيل، جرّب تاني أو افتح تذكرة من بوت الدعم 💬");
+      : "حصلت مشكلة في التسجيل، جرّب تاني أو افتح تذكرة من فريق الدعم 💬");
   } finally { $("cSubmit").disabled = false; }
 };
 $("lfSubmit").onclick = async () => {
@@ -336,8 +336,8 @@ function renderCraftsman(st) {
     <span class="badge">${esc(p.service)}</span>
     <span class="badge">معاينة ${money(p.inspection_price)}</span>
     ${p.rating ? `<span class="badge">⭐ ${p.rating}</span>` : ""}
-    ${p.status === "pending" ? `<p class="note">تسجيلك وصل وبوت الفني هيتابع معاك. هتظهر للعملاء وتستقبل طلبات بعد ما بياناتك تتراجع وتتعتمد.</p>` : ""}
-    ${p.status === "suspended" ? `<p class="note">حسابك موقوف مؤقتًا ومش ظاهر للعملاء. افتح تذكرة من بوت الدعم لو محتاج مساعدة.</p>` : ""}`;
+    ${p.status === "pending" ? `<p class="note">تسجيلك وصل ودعم الفني هيتابع معاك. هتظهر للعملاء وتستقبل طلبات بعد ما بياناتك تتراجع وتتعتمد.</p>` : ""}
+    ${p.status === "suspended" ? `<p class="note">حسابك موقوف مؤقتًا ومش ظاهر للعملاء. افتح تذكرة من فريق الدعم لو محتاج مساعدة.</p>` : ""}`;
   const done = jobs.filter(j => j.status === "completed");
   const active = jobs.filter(j => !["completed","cancelled"].includes(j.status));
   const dueDone = done.reduce((s, j) => s + Number(j.payout_egp || 0), 0);
@@ -361,7 +361,7 @@ function renderCraftsman(st) {
       </div>
     </div></div>`).join("")
     : `<p class="note">${p.status === "approved"
-        ? "مفيش طلبات مسندة ليك لسه. بوت الفني هينبهك أول ما يوصلك طلب."
+        ? "مفيش طلبات مسندة ليك لسه. دعم الفني هينبهك أول ما يوصلك طلب."
         : "الطلبات هتظهر هنا بعد اعتماد حسابك وإسناد أول طلب ليك."}</p>`;
   $("craftMsgs").innerHTML = (st.messages || []).map(m =>
     `<div class="msg bot">${esc(m.body)}<br><small>${new Date(m.created_at).toLocaleString("ar-EG")}</small></div>`).join("")
@@ -375,7 +375,7 @@ async function loadCraftsman() {
 
 // ---------- Support bot ----------
 const ANSWERS = {
-  "إزاي أحجز؟": "سجّل كعميل الأول من الرئيسية، وبعدها لوحتك هتفتح: اختار الخدمة، املأ وصف العطل والميعاد، وبوت العميل هيأكد حجزك ويتابع معاك.",
+  "إزاي أحجز؟": "سجّل كعميل الأول من الرئيسية، وبعدها لوحتك هتفتح: اختار الخدمة، املأ وصف العطل والميعاد، ودعم العميل هيأكد حجزك ويتابع معاك.",
   "العربون والدفع إزاي؟": `عربون المعاينة ${CFG.depositEgp} جنيه بيتحول على محفظة المنصة ${CFG.walletNumber} وبيتحسب من الفاتورة. دوس نسخ الرقم، حوّل، ارفع صورة التحويل وسجّل رقم العملية بس. الباقي بعد ما الشغل يخلص وتأكد بنفسك، على نفس الرقم.`,
   "العمولة كام؟": "عمولة المنصة 5% بس من الشغلانة المكتملة. مثال: شغلانة 1,000 جنيه، العمولة 50 والفني يستلم 950.",
   "ألغي الطلب إزاي؟": "افتح تذكرة دعم من هنا برقم طلبك، وهنراجع الإلغاء والعربون حسب حالة الطلب.",
@@ -386,7 +386,7 @@ const ANSWERS = {
 $("supportBtn").onclick = () => {
   $("supportSheet").classList.add("open");
   if (!$("chat").children.length) {
-    addMsg("bot", "أهلًا بيك في صنايعي الحي 👋 أنا بوت الدعم للعميل والفني. اختار سؤالك:");
+    addMsg("bot", "أهلًا بيك في صنايعي الحي 👋 أنا فريق الدعم للعميل والفني. اختار سؤالك:");
     $("quick").innerHTML = Object.keys(ANSWERS).map(q => `<button>${q}</button>`).join("");
     [...$("quick").children].forEach(b => b.onclick = () => {
       addMsg("me", b.textContent);

@@ -55,7 +55,7 @@ async function loadPanel() {
   const openTickets = (st.tickets || []).filter(t => t.status !== "resolved");
   $("aResult").innerHTML = `
     ${finHtml}
-    <div class="ok">🤖 ملخص بوت الإدارة: ${pending.length} تسجيل فني مستني اعتماد • ${openJobs.length} طلب شغال • ${openTickets.length} تذكرة دعم مفتوحة</div>
+    <div class="ok">🤖 ملخص دعم الإدارة: ${pending.length} تسجيل فني مستني اعتماد • ${openJobs.length} طلب شغال • ${openTickets.length} تذكرة دعم مفتوحة</div>
     <h4>الفنيون</h4>${(st.craftsmen || []).map(c => `
       <div class="pro"><div style="flex:1"><b>${esc(c.name)}</b>
         <div class="meta">${esc(c.service)} • ${esc(c.phone)} • معاينة ${c.inspection_price} جنيه • الحالة: ${esc(c.status)}<br>${esc(c.experience || "")}</div></div>
