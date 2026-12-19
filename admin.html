@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>صنايعي الحي — لوحة خاصة</title>
+<style>
+:root{--navy:#0b2a4a;--navy2:#103a63;--teal:#0fb5ae;--teal2:#0a8f8a;--bg:#f2f7fa;--card:#fff;--ink:#10222e;--muted:#5a7180;--line:#dbe7ee;--amber:#ffb020}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,var(--teal2));color:#fff;padding:22px 16px 26px;border-radius:0 0 26px 26px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--teal);display:grid;place-items:center;font-size:28px;flex:none}
+.brand h1{margin:0;font-size:24px}.brand p{margin:2px 0 0;color:#bfe9e6;font-size:14px}
+main{padding:18px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(11,42,74,.05)}
+.card h3{margin:0 0 10px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.svc{background:#eef7f7;border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center;font-weight:700}
+.svc span{display:block;font-size:20px;margin-top:6px;color:var(--teal2)}
+.pro{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}
+.pro .meta{color:var(--muted);font-size:13px;line-height:1.7}
+button{font:inherit;border:0;border-radius:14px;padding:13px 18px;background:var(--teal);color:#fff;font-weight:800;cursor:pointer;width:100%}
+button.alt{background:var(--navy)}button.ghost{background:#eef4f8;color:var(--navy)}button.small{width:auto;padding:8px 14px;font-size:14px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:14px;font:inherit;background:#fff}
+.note{color:var(--muted);line-height:1.8;font-size:14px}
+.ok{background:#e7f7ee;border:1px solid #b9e6ca;color:#0b5c2e;border-radius:14px;padding:12px;line-height:1.8}
+.err{background:#fdecec;border:1px solid #f5c2c2;color:#8c1d1d;border-radius:14px;padding:12px;line-height:1.8}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="logo">🔧</div>
+    <div><h1>صنايعي الحي</h1><p>لوحة خاصة بصاحب المنصة</p></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section id="gate">
+    <div class="card"><h3>🔒 دخول خاص</h3>
+      <p class="note">الصفحة دي خاصة بصاحب المنصة بس، ومش مربوطة من واجهة العميل أو الفني. اكتب كود الإدارة السري عشان تفتح اللوحة.</p>
+      <label>كود الإدارة</label>
+      <input id="aCode" type="password" autocomplete="current-password">
+      <button class="alt" id="aSubmit" style="margin-top:14px">فتح اللوحة</button>
+      <div id="gateResult" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="card">
+      <div class="row" style="align-items:center">
+        <h3 style="margin:0;flex:1">إدارة المنصة — بوت الإدارة</h3>
+        <button class="ghost small" id="aRefresh" style="flex:none">تحديث</button>
+        <button class="ghost small" id="aLock" style="flex:none">قفل 🔒</button>
+      </div>
+      <div id="aResult" style="margin-top:12px"></div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
