@@ -1,0 +1,1 @@
+window.SANAY3I_CONFIG={supabaseUrl:'https://ekkjkkokvqagxiafpyjl.supabase.co',supabaseAnonKey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVra2pra29rdnFhZ3hpYWZweWpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3Njk3NjAsImV4cCI6MjExMjM0NTc2MH0.ZpiSzLrde_N-0nX7C9SYxv8wHd2oe1uD_SlU9NxdbYU',walletNumber:'01030669720',commissionRate:0.05,depositEgp:100};
